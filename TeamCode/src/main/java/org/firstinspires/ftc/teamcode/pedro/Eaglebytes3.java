@@ -9,14 +9,25 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.pedropathing.utils.Timer;
+import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorImplEx;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 
 @Autonomous
 
 public class Eaglebytes3 extends OpMode {
+    DcMotorEx flywheelMotor;
+    CRServo windmillServo;
+    public final int LAUNCHER_TARGET_VELOCITY = 1300; //2678 RPM
+    public final int LAUNCHER_MIN_VELOCITY = 1250; //2571 RPM
     private Follower follower;
     private Timer pathTimer, opModeTimer;
     public enum PathState {
+
+        SHOOT_PRELOAD,
         DRIVE_TO_SECOND_POSE,
         WAIT_FOR_PATH,
         PATH_COMPLETE,
@@ -28,8 +39,8 @@ public class Eaglebytes3 extends OpMode {
 
     private PathState pathState;
     private final Pose FirstPose = new Pose(56.345,11.106, Math. toRadians(270));
-    private final Pose SecondPose = new Pose (57.31, 30.56, Math.toRadians(270));
-    private final Pose ThirdPose = new Pose (32.67,8.46, Math.toRadians(180));
+    private final Pose SecondPose = new Pose (10.1, 74.3, Math.toRadians(270));
+    private final Pose ThirdPose = new Pose (10.1,124.0, Math.toRadians(270));
     private Path driveFirstPoseSecondPose;
     private Path driveSecondPoseThirdPose;
     public void buildPaths() {
@@ -46,6 +57,24 @@ public class Eaglebytes3 extends OpMode {
 
     public void statePathUpdate() {
         switch(pathState) {
+
+            case SHOOT_PRELOAD:
+                if (opModeTimer.seconds() < 5) {
+                    flywheelMotor.setVelocity(LAUNCHER_TARGET_VELOCITY);
+                }
+                else {
+                    flywheelMotor.setVelocity(0);
+                }
+                if (opModeTimer.seconds() < 5 && flywheelMotor.getVelocity() > LAUNCHER_MIN_VELOCITY) {
+                    windmillServo.setPower(-1);
+                }
+                else {
+                    windmillServo.setPower(0);
+                }
+                if (opModeTimer.seconds() > 5) {
+                   setPathState(PathState.DRIVE_TO_SECOND_POSE);
+                }
+                break;
             case DRIVE_TO_SECOND_POSE:
                 follower.follow(driveFirstPoseSecondPose);
                 setPathState(PathState.WAIT_FOR_PATH);
@@ -100,16 +129,22 @@ public class Eaglebytes3 extends OpMode {
 
     @Override
     public void init() {
-            pathState = PathState.DRIVE_TO_SECOND_POSE;
+        flywheelMotor = hardwareMap.get(DcMotorImplEx.class, "shooter");
+        windmillServo = hardwareMap.get(CRServo.class, "windMillServo");
 
-            pathTimer = new Timer();
-            opModeTimer = new Timer();
+        flywheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        flywheelMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
 
-            follower = Constants.create(hardwareMap);
+        pathState = PathState.SHOOT_PRELOAD;
 
-            buildPaths();
-            follower.setPose(FirstPose);
-        }
+        pathTimer = new Timer();
+        opModeTimer = new Timer();
+
+        follower = Constants.create(hardwareMap);
+
+        buildPaths();
+        follower.setPose(FirstPose);
+    }
 
     @Override
 

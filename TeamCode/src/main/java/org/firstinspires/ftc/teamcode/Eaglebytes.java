@@ -43,10 +43,6 @@ public class Eaglebytes extends OpMode {
     double rotate;
     double LXinput;
     double speedMod = 1.0;
-    double tx;
-    double yaw;
-    double ty;
-    double ta;
     double intakePower;
     double flyWlMod;
     double proportional = 40;
@@ -55,8 +51,8 @@ public class Eaglebytes extends OpMode {
     boolean autoDrive = false;
     // LLResult llResult;
 
-    public final int LAUNCHER_TARGET_VELOCITY = 1250; //2678 RPM
-    public final int LAUNCHER_MIN_VELOCITY = 1200; //2571 RPM
+    public final int LAUNCHER_TARGET_VELOCITY = 1300; //2678 RPM
+    public final int LAUNCHER_MIN_VELOCITY = 1250; //2571 RPM
     double scale = 0.3;
 
     @Override
@@ -87,9 +83,7 @@ public class Eaglebytes extends OpMode {
         brm.setDirection(REVERSE);
         blm.setDirection(FORWARD);
 
-      /*  ll = hardwareMap.get(Limelight3A.class, "limeLight");
-        ll.start();
-        ll.pipelineSwitch(1);*/
+
 
     }
 
@@ -125,20 +119,17 @@ public class Eaglebytes extends OpMode {
          */
 
         //Updates the positon of the camera relative to the april tag
-       /* Pose3D botPose = llResult.getBotpose();
-        yaw = botPose.getOrientation().getYaw(AngleUnit.DEGREES);*/
-        intakePower = -gamepad1.left_trigger + gamepad1.right_trigger;
+
+        intakePower = -gamepad2.left_trigger + gamepad2.right_trigger;
 
 
-        if (gamepad1.xWasPressed()) {
-            autoDrive = !autoDrive;
-        }
 
-        if (!autoDrive) {
-            LYinput = -gamepad1.left_stick_y;
-            LXinput = -gamepad1.left_stick_x;
-            rotate = gamepad1.right_stick_x;
-        }
+
+
+        LYinput = -gamepad1.left_stick_y;
+        LXinput = -gamepad1.left_stick_x;
+        rotate = gamepad1.right_stick_x;
+
 
         if (gamepad1.dpadUpWasPressed()) {
             speedMod += 0.1;
@@ -146,7 +137,7 @@ public class Eaglebytes extends OpMode {
         if (gamepad1.dpadDownWasPressed()) {
             speedMod -= 0.1;
         }
-        if (gamepad1.dpadRightWasPressed()) {
+       /* if (gamepad1.dpadRightWasPressed()) {
             scale += 0.1;
         }
         if (gamepad1.dpadLeftWasPressed()) {
@@ -163,19 +154,19 @@ public class Eaglebytes extends OpMode {
         }
         if (gamepad2.dpadRightWasPressed()) {
             feedForward -= 0.1;
-        }
+        }*/
         //Test github push
         //Test github push and commit 2
 
-       /* if (gamepad2.dpadDownWasPressed()) {
+        if (gamepad2.dpadRightWasPressed()) {
             flyWlMod -= 50;
         }
-        if (gamepad2.dpadUpWasPressed()) {
+        if (gamepad2.dpadLeftWasPressed()) {
             flyWlMod += 50;
 
 
         }
-        */
+
 
         leftFrontPower = ((LYinput - LXinput - rotate) * speedMod);
         leftBackPower = ((LYinput + LXinput - rotate) * speedMod);
@@ -204,12 +195,12 @@ public class Eaglebytes extends OpMode {
         leftIntakeServo.setPower(intakePower);
         rightIntakeServo.setPower(-intakePower);
 
-        if (gamepad1.right_bumper) {
+        if (gamepad2.right_bumper) {
             flywheelMotor.setVelocity(LAUNCHER_TARGET_VELOCITY + flyWlMod);
         } else {
             flywheelMotor.setVelocity(0);
             }
-        if (gamepad1.right_bumper && flywheelMotor.getVelocity() > LAUNCHER_MIN_VELOCITY) {
+        if (gamepad2.right_bumper && flywheelMotor.getVelocity() > LAUNCHER_MIN_VELOCITY) {
             windmillServo.setPower(-1);
             intakePower += 0.5;
         } else {
@@ -220,10 +211,7 @@ public class Eaglebytes extends OpMode {
 
         telemetry.addData("speed", speedMod);
 
-
         telemetry.addData("velocity", flywheelMotor.getVelocity());
-
-        telemetry.addData("yaw", yaw);
 
         telemetry.addData("FlywheelModifier", flyWlMod);
 
