@@ -128,7 +128,7 @@ public class Eaglebytes extends OpMode {
 
         LYinput = -gamepad1.left_stick_y;
         LXinput = -gamepad1.left_stick_x;
-        rotate = gamepad1.right_stick_x;
+        rotate = -gamepad1.right_stick_x;
 
 
         if (gamepad1.dpadUpWasPressed()) {
@@ -158,10 +158,10 @@ public class Eaglebytes extends OpMode {
         //Test github push
         //Test github push and commit 2
 
-        if (gamepad2.dpadRightWasPressed()) {
+        if (gamepad2.dpadDownWasPressed()) {
             flyWlMod -= 50;
         }
-        if (gamepad2.dpadLeftWasPressed()) {
+        if (gamepad2.dpadUpWasPressed()) {
             flyWlMod += 50;
 
 

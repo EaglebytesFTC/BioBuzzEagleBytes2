@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.pedro;
 
 import static com.pedropathing.api.Paths.*;
 
+
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -23,6 +25,7 @@ public class Eaglebytes3 extends OpMode {
     CRServo windmillServo;
     public final int LAUNCHER_TARGET_VELOCITY = 1300; //2678 RPM
     public final int LAUNCHER_MIN_VELOCITY = 1250; //2571 RPM
+    boolean shoot = false;
     private Follower follower;
     private Timer pathTimer, opModeTimer;
     public enum PathState {
@@ -40,7 +43,7 @@ public class Eaglebytes3 extends OpMode {
     private PathState pathState;
     private final Pose FirstPose = new Pose(56.345,11.106, Math. toRadians(270));
     private final Pose SecondPose = new Pose (10.1, 74.3, Math.toRadians(270));
-    private final Pose ThirdPose = new Pose (10.1,124.0, Math.toRadians(270));
+    private final Pose ThirdPose = new Pose (10.1,120.7, Math.toRadians(270));
     private Path driveFirstPoseSecondPose;
     private Path driveSecondPoseThirdPose;
     public void buildPaths() {
@@ -59,18 +62,15 @@ public class Eaglebytes3 extends OpMode {
         switch(pathState) {
 
             case SHOOT_PRELOAD:
+
                 if (opModeTimer.seconds() < 5) {
-                    flywheelMotor.setVelocity(LAUNCHER_TARGET_VELOCITY);
+                    shoot = true;
                 }
                 else {
-                    flywheelMotor.setVelocity(0);
+                    shoot = false;
                 }
-                if (opModeTimer.seconds() < 5 && flywheelMotor.getVelocity() > LAUNCHER_MIN_VELOCITY) {
-                    windmillServo.setPower(-1);
-                }
-                else {
-                    windmillServo.setPower(0);
-                }
+                shooterLogic();
+
                 if (opModeTimer.seconds() > 5) {
                    setPathState(PathState.DRIVE_TO_SECOND_POSE);
                 }
@@ -126,6 +126,21 @@ public class Eaglebytes3 extends OpMode {
         pathState = newState;
         pathTimer .reset();
     }
+    public void shooterLogic() {
+        if (shoot) {
+            flywheelMotor.setVelocity(LAUNCHER_TARGET_VELOCITY);
+        }
+        else {
+            flywheelMotor.setVelocity(0);
+        }
+        if (shoot && flywheelMotor.getVelocity() > LAUNCHER_MIN_VELOCITY) {
+            windmillServo.setPower(-1);
+        }
+        else {
+            windmillServo.setPower(0);
+        }
+
+    }
 
     @Override
     public void init() {
@@ -150,7 +165,7 @@ public class Eaglebytes3 extends OpMode {
 
     public void start() {
         opModeTimer.reset();
-        setPathState(PathState.DRIVE_TO_SECOND_POSE);
+        setPathState(PathState.SHOOT_PRELOAD);
 
 
     }
