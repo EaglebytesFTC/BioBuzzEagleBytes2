@@ -30,11 +30,17 @@ public class Eaglebytes4 extends OpMode {
     double frmPower;
     double blmPower;
     double brmPower;
+   // double num = -1;
 
+    double shootTime = 7;
+    double moveTime1 = 1.2;
+    double moveTime2 = 3.4;
+    double moveTime3 = 2.7;
+    double moveTime4 = 2.5;
     private Timer timer;
 
-    public final int LAUNCHER_TARGET_VELOCITY = 1300; //2678 RPM
-    public final int LAUNCHER_MIN_VELOCITY = 1250; //2571 RPM
+    public final int LAUNCHER_TARGET_VELOCITY = 1300;
+    public final int LAUNCHER_MIN_VELOCITY = 1300;
 
 
 
@@ -54,7 +60,7 @@ public class Eaglebytes4 extends OpMode {
         frm = hardwareMap.get(DcMotorEx.class, "frm");
         brm = hardwareMap.get(DcMotorEx.class, "brm");
         blm = hardwareMap.get(DcMotorEx.class, "blm");
-        flywheelMotor = hardwareMap.get(DcMotorImplEx.class, "shooter");
+        flywheelMotor = hardwareMap.get(DcMotorEx.class, "shooter");
         windmillServo = hardwareMap.get(CRServo.class, "windMillServo");
 
 
@@ -89,52 +95,40 @@ public class Eaglebytes4 extends OpMode {
     @Override
     public void loop() {
 
-        if (timer.seconds() < 5) {
+        if (timer.seconds() < shootTime) {
             flywheelMotor.setVelocity(LAUNCHER_TARGET_VELOCITY);
         } else {
             flywheelMotor.setVelocity(0);
         }
-        if (timer.seconds() < 5 && flywheelMotor.getVelocity() > LAUNCHER_MIN_VELOCITY) {
+        if (timer.seconds() < shootTime && flywheelMotor.getVelocity() > LAUNCHER_MIN_VELOCITY) {
             windmillServo.setPower(-1);
 
         } else {
             windmillServo.setPower(0);
         }
 
-        if (timer.seconds() > 5 && timer.seconds() < 8) {
-            flmPower = -0.5;
-            frmPower = 0.5;
-            blmPower = 0.5;
-            brmPower = -0.5;
+        if (timer.seconds() > shootTime && timer.seconds() < (shootTime + moveTime1)) {
+            flmPower = 0.5;
+            frmPower = -0.5;
+            blmPower = -0.5;
+            brmPower = 0.5;
         }
-        else {
 
-            setToZero();
-
-        }
-        if (timer.seconds() > 8 && timer.seconds() < 13) {
+       else if (timer.seconds() > (shootTime + moveTime1) && timer.seconds() < (shootTime + moveTime1 + moveTime2)) {
             flmPower = -0.5;
             frmPower = -0.5;
             blmPower = -0.5;
             brmPower = -0.5;
         }
-        else {
 
-           setToZero();
-
+        else if (timer.seconds() > (shootTime + moveTime1 + moveTime2) && timer.seconds() < (shootTime + moveTime1 + moveTime2 + moveTime3)) {
+            flmPower = 0.5;
+            frmPower = -0.5;
+            blmPower = -0.5;
+            brmPower = 0.5;
         }
-        if (timer.seconds() > 13 && timer.seconds() < 15.2) {
-            flmPower = -0.5;
-            frmPower = 0.5;
-            blmPower = 0.5;
-            brmPower = -0.5;
-        }
-        else {
 
-            setToZero();
-
-        }
-        if (timer.seconds() > 15.2 && timer.seconds() < 18.8) {
+        else if (timer.seconds() > (shootTime + moveTime1 + moveTime2 + moveTime3) && timer.seconds() < (shootTime + moveTime1 + moveTime2 + moveTime3 + moveTime4)) {
             flmPower = -0.5;
             frmPower = -0.5;
             blmPower = -0.5;
@@ -156,8 +150,21 @@ public class Eaglebytes4 extends OpMode {
         brm.setPower(brmPower);
 
         telemetry.addData("elapsed time", timer.seconds());
-
+        telemetry.addData("6",7);
         telemetry.update();
+
+    }
+
+    @Override
+    public void stop() {
+
+        flywheelMotor.setVelocity(0);
+        windmillServo.setPower(0);
+
+        flm.setPower(0);
+        frm.setPower(0);
+        blm.setPower(0);
+        brm.setPower(0);
 
     }
 }

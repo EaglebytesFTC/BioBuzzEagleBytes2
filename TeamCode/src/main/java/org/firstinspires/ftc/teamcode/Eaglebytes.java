@@ -47,12 +47,14 @@ public class Eaglebytes extends OpMode {
     double flyWlMod;
     double proportional = 40;
     double feedForward = 12.5;
-
+    double num;
+    int num2 = 1;
+    boolean ynot = false;
     boolean autoDrive = false;
     // LLResult llResult;
 
     public final int LAUNCHER_TARGET_VELOCITY = 1300; //2678 RPM
-    public final int LAUNCHER_MIN_VELOCITY = 1250; //2571 RPM
+    public final int LAUNCHER_MIN_VELOCITY = 1275; //2571 RPM
     double scale = 0.3;
 
     @Override
@@ -194,6 +196,15 @@ public class Eaglebytes extends OpMode {
         intakeMotor.setPower(intakePower);
         leftIntakeServo.setPower(intakePower);
         rightIntakeServo.setPower(-intakePower);
+        /*
+        if (ynot){
+            mum2 += 1
+            num = Math.sin(num2);
+            flm.setPower(num);
+            frm.setPower(num);
+            blm.setPower(num);
+            brm.setPower(num);
+        }*/
 
         if (gamepad2.right_bumper) {
             flywheelMotor.setVelocity(LAUNCHER_TARGET_VELOCITY + flyWlMod);
@@ -201,9 +212,12 @@ public class Eaglebytes extends OpMode {
             flywheelMotor.setVelocity(0);
             }
         if (gamepad2.right_bumper && flywheelMotor.getVelocity() > LAUNCHER_MIN_VELOCITY) {
-            windmillServo.setPower(-1);
+            //windmillServo.setPower(-1);
             intakePower += 0.5;
-        } else {
+        }
+        if (gamepad2.left_bumper) {
+            windmillServo.setPower(-1);
+        }else {
             windmillServo.setPower(0);
         }
 
