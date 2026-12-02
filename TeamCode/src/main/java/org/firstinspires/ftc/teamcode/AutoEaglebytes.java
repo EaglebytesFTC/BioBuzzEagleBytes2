@@ -10,13 +10,12 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-import com.qualcomm.robotcore.hardware.DcMotorImplEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 
 @Autonomous
-public class Eaglebytes4 extends OpMode {
+public class AutoEaglebytes extends OpMode {
 
 
 
@@ -35,7 +34,7 @@ public class Eaglebytes4 extends OpMode {
     double shootTime = 7;
     double moveTime1 = 1.2;
     double moveTime2 = 3.4;
-    double moveTime3 = 2.7;
+    double moveTime3 = 2.2;
     double moveTime4 = 2.5;
     private Timer timer;
 

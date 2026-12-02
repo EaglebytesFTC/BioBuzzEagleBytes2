@@ -24,7 +24,7 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 public class Eaglebytes extends OpMode {
     AprilTagProcessor aprilTags;
     DcMotorEx flm; // Front Left Motor
-    DcMotorEx frm; // Front Right Motor
+    DcMotorEx frm; // Front Right MotorB
     DcMotorEx blm; // Back Left Motor
     DcMotorEx brm; // Back Right Motor
     DcMotorEx intakeMotor;
@@ -111,14 +111,7 @@ public class Eaglebytes extends OpMode {
         dpad left/right - controls flywheel velocity
          */
 
-        //Update the limelight
-        //  llResult = ll.getLatestResult();
-        /*
-        tx = llResult.getTx();
-        ty = llResult.getTy();
-        ta = llResult.getTa();
 
-         */
 
         //Updates the positon of the camera relative to the april tag
 
@@ -157,8 +150,8 @@ public class Eaglebytes extends OpMode {
         if (gamepad2.dpadRightWasPressed()) {
             feedForward -= 0.1;
         }*/
-        //Test github push
-        //Test github push and commit 2
+        //Test GitHub push
+        //Test GitHub push and commit 2
 
         if (gamepad2.dpadDownWasPressed()) {
             flyWlMod -= 50;
@@ -211,11 +204,11 @@ public class Eaglebytes extends OpMode {
         } else {
             flywheelMotor.setVelocity(0);
             }
-        if (gamepad2.right_bumper && flywheelMotor.getVelocity() > LAUNCHER_MIN_VELOCITY) {
+        if (gamepad2.right_bumper ) {
             //windmillServo.setPower(-1);
             intakePower += 0.5;
         }
-        if (gamepad2.left_bumper) {
+        if (gamepad2.left_bumper && flywheelMotor.getVelocity() > LAUNCHER_MIN_VELOCITY) {
             windmillServo.setPower(-1);
         }else {
             windmillServo.setPower(0);
