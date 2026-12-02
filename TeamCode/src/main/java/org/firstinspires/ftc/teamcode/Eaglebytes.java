@@ -22,7 +22,7 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 @TeleOp
 public class Eaglebytes extends OpMode {
-    // Yo
+
     AprilTagProcessor aprilTags;
     DcMotorEx flm; // Front Left Motor
     DcMotorEx frm; // Front Right MotorB
