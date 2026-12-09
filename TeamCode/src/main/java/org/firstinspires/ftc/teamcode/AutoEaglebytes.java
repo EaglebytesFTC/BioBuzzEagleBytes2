@@ -5,22 +5,15 @@ import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 
 @Autonomous
 public class AutoEaglebytes extends OpMode {
-
-
-
-
-
     DcMotorEx flm;
     DcMotorEx frm;
     DcMotorEx blm;
@@ -31,17 +24,16 @@ public class AutoEaglebytes extends OpMode {
     double frmPower;
     double blmPower;
     double brmPower;
-   // double num = -1;
 
     double shootTime = 7;
     double moveTime1 = 1.2;
-    double moveTime2 = 3.4;
-    double moveTime3 = 2.2;
+    double moveTime2 = 3.1;
+    double moveTime3 = 2.0;
     double moveTime4 = 2.5;
     private Timer timer;
 
     public final int LAUNCHER_TARGET_VELOCITY = 1300;
-    public final int LAUNCHER_MIN_VELOCITY = 1300;
+    public final int LAUNCHER_MIN_VELOCITY = 1275;
 
 
 
@@ -73,16 +65,11 @@ public class AutoEaglebytes extends OpMode {
 
         flm.setDirection(DcMotorSimple.Direction.REVERSE);
         frm.setDirection(DcMotorSimple.Direction.REVERSE);
-        blm.setDirection(DcMotorSimple.Direction.FORWARD);
+        blm.setDirection(DcMotorSimple.Direction.REVERSE);
         brm.setDirection(DcMotorSimple.Direction.FORWARD);
 
         flywheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         flywheelMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
-
-
-
-
-
 
         timer = new Timer();
 
@@ -96,40 +83,40 @@ public class AutoEaglebytes extends OpMode {
     @Override
     public void loop() {
 
-        if (timer.seconds() < shootTime) {
+        if (timer.seconds() <= shootTime) {
             flywheelMotor.setVelocity(LAUNCHER_TARGET_VELOCITY);
         } else {
             flywheelMotor.setVelocity(0);
         }
-        if (timer.seconds() < shootTime && flywheelMotor.getVelocity() > LAUNCHER_MIN_VELOCITY) {
+        if (timer.seconds() <= shootTime && flywheelMotor.getVelocity() >= LAUNCHER_MIN_VELOCITY) {
             windmillServo.setPower(-1);
 
         } else {
             windmillServo.setPower(0);
         }
 
-        if (timer.seconds() > shootTime && timer.seconds() < (shootTime + moveTime1)) {
+        if (timer.seconds() >= shootTime && timer.seconds() <= (shootTime + moveTime1)) {
             flmPower = 0.5;
             frmPower = -0.5;
             blmPower = -0.5;
             brmPower = 0.5;
         }
 
-       else if (timer.seconds() > (shootTime + moveTime1) && timer.seconds() < (shootTime + moveTime1 + moveTime2)) {
+       else if (timer.seconds() >= (shootTime + moveTime1) && timer.seconds() <= (shootTime + moveTime1 + moveTime2)) {
             flmPower = -0.5;
             frmPower = -0.5;
             blmPower = -0.5;
             brmPower = -0.5;
         }
 
-        else if (timer.seconds() > (shootTime + moveTime1 + moveTime2) && timer.seconds() < (shootTime + moveTime1 + moveTime2 + moveTime3)) {
+        else if (timer.seconds() >= (shootTime + moveTime1 + moveTime2) && timer.seconds() <= (shootTime + moveTime1 + moveTime2 + moveTime3)) {
             flmPower = 0.5;
             frmPower = -0.5;
             blmPower = -0.5;
             brmPower = 0.5;
         }
 
-        else if (timer.seconds() > (shootTime + moveTime1 + moveTime2 + moveTime3) && timer.seconds() < (shootTime + moveTime1 + moveTime2 + moveTime3 + moveTime4)) {
+        else if (timer.seconds() >= (shootTime + moveTime1 + moveTime2 + moveTime3) && timer.seconds() <= (shootTime + moveTime1 + moveTime2 + moveTime3 + moveTime4)) {
             flmPower = -0.5;
             frmPower = -0.5;
             blmPower = -0.5;
@@ -141,17 +128,13 @@ public class AutoEaglebytes extends OpMode {
 
         }
 
-
-
-
-
         flm.setPower(flmPower);
         frm.setPower(frmPower);
         blm.setPower(blmPower);
         brm.setPower(brmPower);
 
         telemetry.addData("elapsed time", timer.seconds());
-        telemetry.addData("6",7);
+        telemetry.addData("speed",flywheelMotor.getVelocity());
         telemetry.update();
 
     }
